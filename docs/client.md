@@ -4,7 +4,7 @@ The main entry point is the default export `Coronet` (also available as the name
 extends the official PocketBase `Client`. The official `PocketBase` class is also re-exported as a named export.
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 
 const pb = new Coronet('https://example.com');
 ```
@@ -156,7 +156,7 @@ and the [Authentication](auth.md) page.
 All HTTP errors are `ClientResponseError` instances re-exported from the base SDK:
 
 ```ts
-import { ClientResponseError } from 'coronet';
+import { ClientResponseError } from '@nimcoronet/sdk';
 
 try {
   await pb.collection('posts').getOne('missing');

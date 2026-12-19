@@ -1,4 +1,4 @@
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 
 const params = new URLSearchParams(window.location.search);
 const baseUrl = params.get('url') || window.CORONET_URL || 'http://127.0.0.1:8090';

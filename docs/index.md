@@ -47,7 +47,7 @@ named export of the base SDK, so everything the official SDK does keeps working 
 ## Installation
 
 ```bash
-npm install coronet
+npm install @nimcoronet/sdk
 ```
 
 See [Installation](installation.md) for pnpm, yarn, bun, Deno, browsers via import map/CDN, and React Native notes.
@@ -55,7 +55,7 @@ See [Installation](installation.md) for pnpm, yarn, bun, Deno, browsers via impo
 ## Quick start
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 
 const pb = new Coronet('https://example.com');
 

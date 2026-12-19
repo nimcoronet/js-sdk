@@ -1,6 +1,6 @@
 # Coronet JS SDK
 
-[![npm](https://img.shields.io/npm/v/coronet)](https://www.npmjs.com/package/coronet)
+[![npm](https://img.shields.io/npm/v/@nimcoronet/sdk)](https://www.npmjs.com/package/@nimcoronet/sdk)
 [![CI](https://github.com/nimcoronet/js-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/nimcoronet/js-sdk/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -12,13 +12,13 @@ OpenAPI and ranged file downloads on top.
 ## Installation
 
 ```bash
-npm install coronet
+npm install @nimcoronet/sdk
 ```
 
 ## Quick start
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 
 const pb = new Coronet('https://example.com');
 

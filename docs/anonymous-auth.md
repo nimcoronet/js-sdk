@@ -16,7 +16,7 @@ server setup, the added `anonymous` boolean field, rules, retention cleanup and 
 ## Sign in anonymously
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 
 const pb = new Coronet('https://example.com');
 const users = pb.collection('users');

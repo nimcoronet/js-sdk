@@ -6,25 +6,25 @@ installed automatically.
 ## npm
 
 ```bash
-npm install coronet
+npm install @nimcoronet/sdk
 ```
 
 ## pnpm
 
 ```bash
-pnpm add coronet
+pnpm add @nimcoronet/sdk
 ```
 
 ## yarn
 
 ```bash
-yarn add coronet
+yarn add @nimcoronet/sdk
 ```
 
 ## bun
 
 ```bash
-bun add coronet
+bun add @nimcoronet/sdk
 ```
 
 ## Deno
@@ -32,7 +32,7 @@ bun add coronet
 Use the `npm:` specifier:
 
 ```ts
-import Coronet from 'npm:coronet';
+import Coronet from 'npm:@nimcoronet/sdk';
 ```
 
 ## Browsers (import map or CDN)
@@ -45,13 +45,13 @@ map:
 <script type="importmap">
   {
     "imports": {
-      "coronet": "https://esm.sh/coronet",
+      "@nimcoronet/sdk": "https://esm.sh/@nimcoronet/sdk",
       "pocketbase": "https://esm.sh/pocketbase@^0.26.9"
     }
   }
 </script>
 <script type="module">
-  import Coronet from 'coronet';
+  import Coronet from '@nimcoronet/sdk';
   const pb = new Coronet('https://example.com');
   await pb.collection('users').authAnonymously();
 </script>
@@ -60,7 +60,7 @@ map:
 Or import straight from the CDN:
 
 ```ts
-import Coronet from 'https://esm.sh/coronet';
+import Coronet from 'https://esm.sh/@nimcoronet/sdk';
 ```
 
 When loading from a bundler or a local build, map `coronet` to the built file and `pocketbase` to the base SDK's
@@ -73,19 +73,19 @@ Node.js **18 or newer** is required (`engines.node >= 18`). `Coronet` uses only 
 `EventSource`, `AbortController` and `setTimeout`; no polyfills are needed on Node 18+ for HTTP or file operations.
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 ```
 
 CommonJS works too (the `require` condition resolves to `dist/index.cjs`):
 
 ```js
-const { Coronet } = require('coronet');
+const { Coronet } = require('@nimcoronet/sdk');
 ```
 
 The official `pocketbase` package's CommonJS build (`pocketbase/cjs`) exports only the client class, not the named
 classes (`RecordService`, `BaseAuthStore`, `ClientResponseError`, ...) this SDK extends, so the CJS build of
 `coronet` bundles its own copy of the base SDK. Under `require()`, use the classes `coronet` re-exports (for example
-`require('coronet').ClientResponseError`) for `instanceof` checks rather than mixing in `require('pocketbase/cjs')`.
+`require('@nimcoronet/sdk').ClientResponseError`) for `instanceof` checks rather than mixing in `require('pocketbase/cjs')`.
 The ESM build shares the single `pocketbase` dependency.
 
 ## React Native

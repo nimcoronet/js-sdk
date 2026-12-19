@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Published on npm as **`@nimcoronet/sdk`** (`npm install @nimcoronet/sdk`, `import Coronet from '@nimcoronet/sdk'`).
+  npm rejected the unscoped name `coronet` as too similar to an existing package; 0.1.0 was never on npm. No code
+  changes.
+
 ## 0.1.0
 
 Initial release of the Coronet JS SDK.

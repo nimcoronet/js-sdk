@@ -16,7 +16,7 @@ re-exports all of its named exports, so migrating is a one-line import change.
 === "After"
 
     ```ts
-    import Coronet, { ClientResponseError, LocalAuthStore } from 'coronet';
+    import Coronet, { ClientResponseError, LocalAuthStore } from '@nimcoronet/sdk';
 
     const pb = new Coronet('https://example.com', new LocalAuthStore(), 'en-US');
     ```
@@ -24,7 +24,7 @@ re-exports all of its named exports, so migrating is a one-line import change.
 You can also keep the name `PocketBase` if you prefer:
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 const PocketBase = Coronet;
 ```
 
@@ -43,7 +43,7 @@ All official SDK methods and behaviours are unchanged:
   inherited unchanged.
 
 ```ts
-import Coronet, { ClientResponseError, LocalAuthStore } from 'coronet';
+import Coronet, { ClientResponseError, LocalAuthStore } from '@nimcoronet/sdk';
 
 const store = new LocalAuthStore('my_app_auth');
 const pb = new Coronet('https://example.com', { authStore: store, lang: 'en-US' });

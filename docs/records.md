@@ -66,7 +66,7 @@ interfaces and a `TypedPocketBase` interface. Mirror that pattern with `TypedCor
 `Coronet` with collection overloads):
 
 ```ts
-import Coronet, { type CoronetRecordService } from 'coronet';
+import Coronet, { type CoronetRecordService } from '@nimcoronet/sdk';
 import type { RecordModel } from 'pocketbase';
 
 interface PostsResponse extends RecordModel {

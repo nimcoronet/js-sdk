@@ -17,7 +17,7 @@ The canonical reference for inherited flows is the
 ## Quick examples
 
 ```ts
-import Coronet, { AsyncAuthStore, LocalAuthStore } from 'coronet';
+import Coronet, { AsyncAuthStore, LocalAuthStore } from '@nimcoronet/sdk';
 
 const pb = new Coronet('https://example.com');
 

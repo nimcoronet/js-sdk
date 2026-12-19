@@ -1,6 +1,6 @@
 {
-  "name": "coronet",
-  "version": "0.1.0",
+  "name": "@nimcoronet/sdk",
+  "version": "0.1.1",
   "description": "JavaScript/TypeScript SDK for Coronet: the official PocketBase SDK plus anonymous auth, multi-tenancy, live queries, retries and more",
   "license": "MIT",
   "type": "module",
@@ -55,5 +55,8 @@
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

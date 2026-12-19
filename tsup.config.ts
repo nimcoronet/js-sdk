@@ -22,7 +22,7 @@ export default defineConfig([
     target: 'es2022',
     treeshake: false,
     // The PocketBase package only exposes an ESM entry point for bundlers and
-    // Node's require(esm); bundle it into the CJS build so require('coronet')
+    // Node's require(esm); bundle it into the CJS build so require('@nimcoronet/sdk')
     // works on Node 18+.
     noExternal: ['pocketbase'],
     outExtension() {

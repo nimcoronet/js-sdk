@@ -9,7 +9,7 @@ server concepts, routing modes, isolation and caveats.
 ## Tenant clients with `Coronet.forTenant`
 
 ```ts
-import Coronet from 'coronet';
+import Coronet from '@nimcoronet/sdk';
 
 // Path mode (default): https://example.com/t/acme
 const acme = Coronet.forTenant('https://example.com', 'acme');
@@ -52,7 +52,7 @@ Slugs are validated like the Coronet server via `isValidTenantSlug(slug)` and `b
 `forTenant` and `buildTenantUrl` throw on an invalid slug or mode.
 
 ```ts
-import { buildTenantUrl, isValidTenantSlug } from 'coronet';
+import { buildTenantUrl, isValidTenantSlug } from '@nimcoronet/sdk';
 
 isValidTenantSlug('acme'); // true
 isValidTenantSlug('api');  // false (reserved)
@@ -71,7 +71,7 @@ The optional control plane manages tenants over a small HTTP API. `TenantsContro
 `ClientResponseError`.
 
 ```ts
-import { TenantsControl, ClientResponseError } from 'coronet';
+import { TenantsControl, ClientResponseError } from '@nimcoronet/sdk';
 
 const control = new TenantsControl('http://127.0.0.1:8099', process.env.CORONET_CONTROL_TOKEN!);
 
