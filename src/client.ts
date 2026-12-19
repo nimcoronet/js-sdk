@@ -85,6 +85,8 @@ export class Coronet extends PocketBase {
     // Upgrade the base FileService instance in place to the Coronet subclass.
     upgradeFileService(this);
 
+    patchRealtimeSubscribe(this);
+
     // Intercept `beforeSend` assignments so user hooks and Coronet's fetch
     // wrapper (timeout + retry) are composed instead of replacing each other.
     let userHook: BeforeSendHook | undefined;
@@ -203,6 +205,37 @@ export class Coronet extends PocketBase {
     const { mode = 'path', ...clientOptions } = options;
     return new Coronet(buildTenantUrl(hostUrl, slug, mode), clientOptions);
   }
+}
+
+/**
+ * Works around a race in the base SDK's realtime service (pocketbase 0.26.x):
+ * a `subscribe()` made while the initial subscriptions POST is still in flight
+ * (`isConnected` false because a connect is pending) only waits for that
+ * connect, so its topic is never sent to the server and its listener is never
+ * attached; the subscription silently receives no events. After every
+ * subscribe we resubmit when the base service reports unsent subscriptions
+ * (it then sends all topics and attaches all listeners).
+ *
+ * @internal
+ */
+export function patchRealtimeSubscribe(client: PocketBase): void {
+  const rt = client.realtime as any;
+  if (
+    !rt ||
+    typeof rt.subscribe !== 'function' ||
+    typeof rt.hasUnsentSubscriptions !== 'function' ||
+    typeof rt.submitSubscriptions !== 'function'
+  ) {
+    return; // a future base SDK changed its internals: keep its behaviour
+  }
+  const original = rt.subscribe.bind(rt);
+  rt.subscribe = async (...args: any[]) => {
+    const unsubscribe = await original(...args);
+    if (rt.isConnected && rt.hasUnsentSubscriptions()) {
+      await rt.submitSubscriptions();
+    }
+    return unsubscribe;
+  };
 }
 
 export default Coronet;

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coronet Live Todos</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+      form { display: flex; gap: 0.5rem; margin: 1rem 0; }
+      input[type="email"], input[type="password"], input[type="text"] { flex: 1; padding: 0.45rem; }
+      li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0; }
+      li span.done { text-decoration: line-through; opacity: 0.6; }
+      #connection, #realtime-status, #error { font-size: 0.9rem; }
+      #error { color: #b00020; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "coronet": "../../dist/index.mjs",
+          "pocketbase": "../../node_modules/pocketbase/dist/pocketbase.es.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Live Todos</h1>
+      <p id="connection">Connecting to realtime...</p>
+
+      <section id="auth-panel">
+        <button id="guest-btn" type="button">Continue as guest</button>
+        <form id="login-form">
+          <input id="email" type="email" placeholder="you@example.com" required />
+          <input id="password" type="password" placeholder="Password" required />
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="app" hidden>
+        <p>
+          Signed in as <span id="who"></span>
+          <button id="signout" type="button">Sign out</button>
+        </p>
+        <form id="todo-form">
+          <input id="todo-input" type="text" placeholder="What needs doing?" required />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="todos"></ul>
+      </section>
+
+      <p id="realtime-status" role="status"></p>
+      <p id="error" role="alert"></p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

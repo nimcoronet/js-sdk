@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  pull_request:
+
+jobs:
+  build:
+    name: Typecheck, tests and build (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  pack:
+    name: Pack check (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify tarball contents
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const fs = require("node:fs");
+            const out = JSON.parse(fs.readFileSync("pack.json", "utf8"));
+            const files = out[0].files.map((f) => f.path);
+            const allowedExact = new Set(["README.md", "LICENSE", "CHANGELOG.md", "package.json"]);
+            const bad = files.filter((p) => !allowedExact.has(p) && !p.startsWith("dist/"));
+            if (bad.length > 0) {
+              console.error("Unexpected files in tarball:", bad);
+              process.exit(1);
+            }
+            const required = ["README.md", "LICENSE", "CHANGELOG.md", "package.json"];
+            const missing = required.filter((p) => !files.includes(p));
+            if (missing.length > 0) {
+              console.error("Missing expected files in tarball:", missing);
+              process.exit(1);
+            }
+            if (!files.some((p) => p.startsWith("dist/"))) {
+              console.error("Tarball does not contain dist/ files");
+              process.exit(1);
+            }
+            console.log("Tarball contents OK:", files.join(", "));
+          '
