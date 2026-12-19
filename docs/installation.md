@@ -82,6 +82,12 @@ CommonJS works too (the `require` condition resolves to `dist/index.cjs`):
 const { Coronet } = require('coronet');
 ```
 
+The official `pocketbase` package's CommonJS build (`pocketbase/cjs`) exports only the client class, not the named
+classes (`RecordService`, `BaseAuthStore`, `ClientResponseError`, ...) this SDK extends, so the CJS build of
+`coronet` bundles its own copy of the base SDK. Under `require()`, use the classes `coronet` re-exports (for example
+`require('coronet').ClientResponseError`) for `instanceof` checks rather than mixing in `require('pocketbase/cjs')`.
+The ESM build shares the single `pocketbase` dependency.
+
 ## React Native
 
 The base SDK relies on `EventSource` for realtime subscriptions, which is not built into React Native. Provide an
