@@ -1,0 +1,59 @@
+{
+  "name": "coronet",
+  "version": "0.1.0",
+  "description": "JavaScript/TypeScript SDK for Coronet: the official PocketBase SDK plus anonymous auth, multi-tenancy, live queries, retries and more",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "pocketbase",
+    "coronet",
+    "sdk",
+    "backend",
+    "realtime"
+  ],
+  "homepage": "https://nimcoronet.github.io/js-sdk/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nimcoronet/js-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nimcoronet/js-sdk/issues"
+  },
+  "author": "Coronet contributors",
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:integration": "vitest run test/integration",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "pocketbase": "^0.26.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
