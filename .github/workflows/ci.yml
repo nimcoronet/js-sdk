@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["18", "20", "22"]
+        node: ["20", "22", "24"]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,6 +35,26 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  node18-runtime:
+    # The dev tools (Vitest 5, tsup) need Node 20+, but the published package
+    # supports Node 18: build on 22, then load and use dist/ on Node 18.
+    name: Runtime smoke test (Node 18)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci && npm run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+      - name: Import ESM and CJS builds on Node 18
+        run: |
+          node --input-type=module -e "import Coronet, { ClientResponseError } from './dist/index.mjs'; const pb = new Coronet('http://127.0.0.1:1', { timeout: 100 }); if (typeof pb.collection('x').live !== 'function' || !ClientResponseError) process.exit(1); console.log('esm ok')"
+          node -e "const m = require('./dist/index.cjs'); const pb = new m.default('http://127.0.0.1:1'); if (typeof pb.collection('x').iterate !== 'function') process.exit(1); console.log('cjs ok')"
 
   pack:
     name: Pack check (Node 22)

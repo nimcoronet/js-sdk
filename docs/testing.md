@@ -57,7 +57,8 @@ Anonymous-auth tests run only against Coronet, since the anonymous endpoints are
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm ci`, `npm run typecheck`, `npm test` and `npm run build` on Node 18, 20 and
-22, plus a `pack` job that runs `npm pack --dry-run` and verifies the tarball only contains `dist/`, `README.md`,
+`.github/workflows/ci.yml` runs `npm ci`, `npm run typecheck`, `npm test` and `npm run build` on Node 20, 22 and
+24 (the dev tools need Node 20+), a `node18-runtime` job that builds on Node 22 and then imports the ESM and CJS
+builds on Node 18 (the minimum the published package supports), plus a `pack` job that runs `npm pack --dry-run` and verifies the tarball only contains `dist/`, `README.md`,
 `LICENSE`, `CHANGELOG.md` and `package.json`. `.github/workflows/pages.yml` builds and deploys this documentation
 site with MkDocs.
